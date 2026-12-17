@@ -1,0 +1,67 @@
+{
+  "dnr_id": "2026-12-12-001",
+  "project_slug": "cortes-luz-sistemas-frontales",
+  "status": "ready",
+  "verified_files": [
+    {
+      "local_path": "data/raw/owid_power_outages_in_firms_per_month.csv",
+      "source_name": "owid: OWID: Power outages in firms in a typical month",
+      "source_url": "https://ourworldindata.org/grapher/power-outages-in-firms-per-month.csv?v=1&csvType=full&useColumnShortNames=true",
+      "downloaded_at_utc": "2026-12-15T21:47:45.575507Z",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "sha256": "70f116dfdf35994711c4ae0d34c7c7d676130c5e5ae788be4aeaccb66f7eb9a7",
+      "size_bytes": 7261,
+      "row_count": 324,
+      "column_names": [
+        "entity",
+        "code",
+        "year",
+        "ic_elc_outg"
+      ],
+      "license": "CC BY 4.0 (Our World in Data)",
+      "encoding": "utf-8"
+    },
+    {
+      "local_path": "data/raw/owid_number_without_electricity_by_region.csv",
+      "source_name": "owid: OWID: Number of people without access to electricity",
+      "source_url": "https://ourworldindata.org/grapher/number-without-electricity-by-region.csv?v=1&csvType=full&useColumnShortNames=true",
+      "downloaded_at_utc": "2026-12-15T21:47:46.780875Z",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "sha256": "879540e6b6953eaebd0cb6398cc452e569e170ef273f263d0bbd0bfbc3344e74",
+      "size_bytes": 151937,
+      "row_count": 5675,
+      "column_names": [
+        "entity",
+        "code",
+        "year",
+        "eg_elc_accs_zs_without_number"
+      ],
+      "license": "CC BY 4.0 (Our World in Data)",
+      "encoding": "utf-8"
+    },
+    {
+      "local_path": "data/raw/owid_people_without_electricity_country.csv",
+      "source_name": "owid: OWID: Number of people without access to electricity",
+      "source_url": "https://ourworldindata.org/grapher/people-without-electricity-country.csv?v=1&csvType=full&useColumnShortNames=true",
+      "downloaded_at_utc": "2026-12-15T21:47:47.909225Z",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "sha256": "565a396c61e28b07f93990de98ded73fb1522a42fb2bdf3cfdc25ce3751dd78b",
+      "size_bytes": 189030,
+      "row_count": 7140,
+      "column_names": [
+        "entity",
+        "code",
+        "year",
+        "eg_elc_accs_zs_without_number"
+      ],
+      "license": "CC BY 4.0 (Our World in Data)",
+      "encoding": "utf-8"
+    }
+  ],
+  "failed_sources": [],
+  "human_input_request": null,
+  "notes": "Selected OWID electricity outage and access datasets as the closest clean CSV resources to the required indicators; they enable analysis of outage magnitude and regional electricity deprivation, providing a basis for estimating client impacts and exploring explanatory variables despite the absence of Chile‑specific SEC data."
+}

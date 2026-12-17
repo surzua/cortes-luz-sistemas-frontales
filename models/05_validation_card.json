@@ -1,0 +1,15 @@
+{
+  "project_slug": "cortes-luz-sistemas-frontales",
+  "decision": "APPROVE_MODEL",
+  "leakage_audit_passed": true,
+  "leakage_findings": [],
+  "baseline_comparison_summary": "Bajo validación cruzada agrupada por país (GroupKFold, k=5, 155 países, 321 observaciones), HistGradientBoosting-MAE (GroupKFold) reduce el MAE fuera de muestra de 5.0860 (Global Median (Baseline)) a 4.4682 (-12.15% de error absoluto medio; R² pasa de -0.1396 a +0.0853).",
+  "citizen_impact_translation": "Este benchmark internacional permite situar la frecuencia mensual de cortes eléctricos en empresas reportada por el Banco Mundial (World Bank Enterprise Surveys vía OWID) frente a la brecha estructural de acceso eléctrico de cada país. Chile registra solo 2 mediciones históricas (2006: 0,6 cortes/mes; 2010: 0,7 cortes/mes), muy por debajo de la mediana global (1,60 cortes/mes). No mide interrupciones residenciales por sistemas frontales ni desempeño por comuna o distribuidora chilena.",
+  "limitations": [
+    "Cobertura limitada a encuestas empresariales a nivel país (World Bank Enterprise Surveys vía OWID, 2006–2023); no contiene microdatos de sistemas frontales, distribuidoras eléctricas ni comunas de Chile.",
+    "Con solo 2 predictores estructurales (población sin electricidad y año de encuesta), el poder explicativo es moderado (R² = 0.0853) y útil como línea base comparativa, no para pronóstico operativo en tiempo real.",
+    "Chile cuenta únicamente con 2 observaciones en la fuente original (2006 y 2010), por lo que no permite evaluar tendencias recientes posteriores a 2010 sin incorporar registros locales de la SEC."
+  ],
+  "model_card_path": "docs/MODEL_CARD.md",
+  "retry_instructions": null
+}

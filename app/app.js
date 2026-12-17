@@ -1,0 +1,482 @@
+/**
+ * Interactive publication-grade data explorer for cortes-luz-sistemas-frontales.
+ * Consumes precomputed open-data bundle at ./data/bundle.json.
+ */
+
+const BUNDLE_URL = "./data/bundle.json";
+const NUMBER_FMT = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 2 });
+const INT_FMT = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 0 });
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function humanizeColumn(col, labelMap) {
+  if (labelMap && labelMap[col]) {
+    return labelMap[col];
+  }
+  const cleaned = String(col || "")
+    .replaceAll("_", " ")
+    .replaceAll("-", " ")
+    .trim();
+  if (!cleaned) return "Variable";
+  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+}
+
+function isYearColumn(col) {
+  const low = String(col || "").toLowerCase();
+  return low === "year" || low === "anio" || low === "año";
+}
+
+function formatCellValue(col, val) {
+  if (val === null || val === undefined || val === "") {
+    return '<span class="muted-cell">—</span>';
+  }
+  if (typeof val === "number" && Number.isFinite(val)) {
+    if (isYearColumn(col)) {
+      return String(Math.round(val));
+    }
+    return Number.isInteger(val) ? INT_FMT.format(val) : NUMBER_FMT.format(val);
+  }
+  return escapeHtml(val);
+}
+
+function formatNumber(val, digits = 2) {
+  if (typeof val !== "number" || !Number.isFinite(val)) return "—";
+  return new Intl.NumberFormat("es-CL", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(val);
+}
+
+function labelCells(tableSelector) {
+  const table = document.querySelector(tableSelector);
+  if (!table) return;
+  const heads = [...table.querySelectorAll("thead th")].map((th) => th.textContent.trim());
+  table.querySelectorAll("tbody tr").forEach((tr) => {
+    [...tr.children].forEach((td, i) => {
+      if (heads[i]) td.setAttribute("data-label", heads[i]);
+    });
+  });
+}
+
+function renderComparisons(comparisons) {
+  const tbody = document.querySelector("#comparisons-table tbody");
+  if (!tbody) return;
+  tbody.innerHTML = comparisons
+    .map((row) => {
+      const roleCls = row.is_baseline ? "baseline" : "candidate";
+      const roleLabel = row.is_baseline ? "Baseline Honesto" : "Candidato Evaluado";
+      return `
+        <tr>
+          <td><strong>${escapeHtml(row.model_name)}</strong></td>
+          <td><span class="role-badge ${roleCls}">${roleLabel}</span></td>
+          <td class="mono">${escapeHtml(row.primary_metric_name)}</td>
+          <td class="num">${formatNumber(Number(row.primary_metric_value), 4)}</td>
+        </tr>`;
+    })
+    .join("");
+  labelCells("#comparisons-table");
+}
+
+function renderFeatures(features, labelMap) {
+  const container = document.getElementById("features-chart");
+  if (!container) return;
+  if (!features || features.length === 0) {
+    container.innerHTML = '<p class="section-desc">Sin factores adicionales exportados.</p>';
+    return;
+  }
+
+  const parsed = features
+    .map((item) => {
+      const rawName = String(item.feature || item.name || "variable");
+      const val = Number(item.importance ?? 0);
+      return {
+        rawName,
+        label: humanizeColumn(rawName, labelMap),
+        value: Number.isFinite(val) ? val : 0,
+      };
+    })
+    .slice(0, 10);
+
+  const maxAbs = Math.max(...parsed.map((p) => Math.abs(p.value)), 1e-9);
+  // Unsigned importances (SHAP/permutation) must not be labelled as positive/negative effects
+  const isSigned =
+    parsed.some((p) => p.value < 0) || features.some((f) => String(f.method || "").includes("coef"));
+
+  container.innerHTML = parsed
+    .map((item) => {
+      const isNegative = item.value < 0;
+      const cls = isNegative ? "neg" : "pos";
+      const dirText = !isSigned ? "Importancia relativa" : isNegative ? "− Efecto negativo" : "+ Efecto positivo";
+      const signPrefix = isSigned && item.value > 0 ? "+" : "";
+      const pct = Math.max(6, Math.round((Math.abs(item.value) / maxAbs) * 100));
+      return `
+        <div class="bar-item" title="Identificador técnico: ${escapeHtml(item.rawName)}">
+          <div class="bar-header">
+            <div class="bar-label-wrap">
+              <span class="bar-label">${escapeHtml(item.label)}</span>
+              <span class="dir-pill ${cls}">${dirText}</span>
+            </div>
+            <span class="bar-value">${signPrefix}${formatNumber(item.value, 4)}</span>
+          </div>
+          <div class="bar-track" role="img" aria-label="${escapeHtml(item.label)}: ${formatNumber(item.value, 4)}">
+            <div class="bar-fill ${cls}" style="width:${pct}%"></div>
+          </div>
+        </div>`;
+    })
+    .join("");
+}
+
+function renderPolymorphicInsight(bundle, labelMap, appSpec) {
+  const section = document.getElementById("vista-especifica");
+  const titleEl = document.getElementById("polymorphic-title");
+  const descEl = document.getElementById("polymorphic-desc");
+  const chartEl = document.getElementById("polymorphic-chart");
+  if (!section || !chartEl) return;
+
+  const preds = Array.isArray(bundle.predictions) ? bundle.predictions : [];
+  if (preds.length >= 2) {
+    const keys = Object.keys(preds[0] || {});
+    const obsKey = keys.find((k) => /^(actual|y_true|observed|real|target)$/i.test(k));
+    const predKey = keys.find((k) => /^(predicted|y_pred|pred|forecast|prediction)$/i.test(k));
+    if (obsKey && predKey) {
+      const pts = preds
+        .map((r) => ({ x: Number(r[obsKey]), y: Number(r[predKey]) }))
+        .filter((p) => Number.isFinite(p.x) && Number.isFinite(p.y))
+        .slice(0, 250);
+      if (pts.length >= 2) {
+        const minV = Math.min(...pts.map((p) => Math.min(p.x, p.y)));
+        const maxV = Math.max(...pts.map((p) => Math.max(p.x, p.y)));
+        const span = Math.max(maxV - minV, 1e-9);
+        const w = 640;
+        const h = 240;
+        const pad = 28;
+        const sx = (v) => pad + ((v - minV) / span) * (w - pad * 2);
+        const sy = (v) => h - pad - ((v - minV) / span) * (h - pad * 2);
+        const circles = pts
+          .map(
+            (p) =>
+              `<circle cx="${sx(p.x).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="3.2" fill="#38bdf8" fill-opacity="0.72" />`
+          )
+          .join("");
+        section.style.display = "";
+        if (titleEl) titleEl.textContent = "Diagnóstico Predicho vs. Observado (Out-of-Sample)";
+        if (descEl) {
+          descEl.textContent = `Evaluación directa de ${INT_FMT.format(pts.length)} predicciones reales exportadas desde predictions.csv. La línea punteada marca ajuste perfecto (y = x).`;
+        }
+        chartEl.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;max-height:260px;background:var(--surface-alt);border:1px solid var(--border);border-radius:0.6rem;">
+          <line x1="${sx(minV)}" y1="${sy(minV)}" x2="${sx(maxV)}" y2="${sy(maxV)}" stroke="#10b981" stroke-dasharray="5 5" stroke-width="1.5" />
+          ${circles}
+          <text x="${w / 2}" y="${h - 6}" text-anchor="middle" fill="#94a3b8" font-size="11">Observado (${escapeHtml(humanizeColumn(obsKey, labelMap))})</text>
+        </svg>`;
+        return;
+      }
+    }
+  }
+
+  // Fallback polymorphic view: temporal trend SVG line chart if time column exists
+  const records = bundle.records || [];
+  const cols = bundle.columns || [];
+  const timeCol = cols.find((c) => /^(year|anio|año|fecha|date)$/i.test(c));
+  const metricCol =
+    (appSpec && appSpec.default_metric && cols.includes(appSpec.default_metric) && appSpec.default_metric) ||
+    cols.find((c) => !isYearColumn(c) && c !== timeCol && records.some((r) => typeof r[c] === "number"));
+  if (!timeCol || !metricCol) return;
+
+  const byT = new Map();
+  for (const r of records) {
+    const t = r[timeCol];
+    const v = r[metricCol];
+    if (t === null || t === undefined || typeof v !== "number" || !Number.isFinite(v)) continue;
+    const key = String(t);
+    const acc = byT.get(key) || { sum: 0, count: 0 };
+    acc.sum += v;
+    acc.count += 1;
+    byT.set(key, acc);
+  }
+  const series = [...byT.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0], "es", { numeric: true }))
+    .map(([t, acc]) => ({ t, avg: acc.sum / acc.count }));
+  if (series.length < 3) return;
+
+  const minY = Math.min(...series.map((p) => p.avg));
+  const maxY = Math.max(...series.map((p) => p.avg));
+  const spanY = Math.max(maxY - minY, 1e-9);
+  const w = 640;
+  const h = 210;
+  const pad = 28;
+  const pathD = series
+    .map((p, idx) => {
+      const x = pad + (idx / (series.length - 1)) * (w - pad * 2);
+      const y = h - pad - ((p.avg - minY) / spanY) * (h - pad * 2);
+      return `${idx === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(" ");
+  section.style.display = "";
+  if (titleEl) titleEl.textContent = `Evolución Temporal: ${humanizeColumn(metricCol, labelMap)}`;
+  if (descEl) {
+    descEl.textContent = `Promedio observado a lo largo de ${series[0].t}–${series[series.length - 1].t} (${series.length} periodos).`;
+  }
+  chartEl.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;max-height:230px;background:var(--surface-alt);border:1px solid var(--border);border-radius:0.6rem;">
+    <path d="${pathD}" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linejoin="round" />
+    <text x="${pad}" y="${h - 6}" fill="#94a3b8" font-size="11">${escapeHtml(series[0].t)}</text>
+    <text x="${w - pad}" y="${h - 6}" text-anchor="end" fill="#94a3b8" font-size="11">${escapeHtml(series[series.length - 1].t)}</text>
+  </svg>`;
+}
+
+function setupRankingChart(records, columns, categoryColumn, labelMap, precomputedRankings, defaultMetric) {
+  const select = document.getElementById("ranking-metric-select");
+  const container = document.getElementById("ranking-chart");
+  if (!select || !container) return;
+
+  const precomputedKeys = Object.keys(precomputedRankings || {});
+  const numericCols =
+    precomputedKeys.length > 0
+      ? precomputedKeys
+      : (columns || []).filter((col) => {
+          if (isYearColumn(col)) return false;
+          const nums = records
+            .map((r) => r[col])
+            .filter((v) => typeof v === "number" && Number.isFinite(v));
+          return nums.length >= 3;
+        });
+
+  if (!categoryColumn || numericCols.length === 0) {
+    container.innerHTML = '<p class="section-desc">No hay dimensiones categóricas y numéricas suficientes para ranking.</p>';
+    select.style.display = "none";
+    return;
+  }
+
+  select.innerHTML = numericCols
+    .map((col) => `<option value="${escapeHtml(col)}">${escapeHtml(humanizeColumn(col, labelMap))}</option>`)
+    .join("");
+  if (defaultMetric && numericCols.includes(defaultMetric)) {
+    select.value = defaultMetric;
+  }
+
+  function paintRanking() {
+    const metric = select.value;
+    let ranked = [];
+    if (precomputedRankings && Array.isArray(precomputedRankings[metric])) {
+      ranked = precomputedRankings[metric].slice(0, 10);
+    } else {
+      const buckets = new Map();
+      for (const row of records) {
+        const cat = row[categoryColumn];
+        const val = row[metric];
+        if (!cat || typeof val !== "number" || !Number.isFinite(val)) continue;
+        const key = String(cat);
+        const acc = buckets.get(key) || { sum: 0, count: 0 };
+        acc.sum += val;
+        acc.count += 1;
+        buckets.set(key, acc);
+      }
+      ranked = [...buckets.entries()]
+        .map(([name, acc]) => ({ name, avg: acc.sum / acc.count, count: acc.count }))
+        .sort((a, b) => b.avg - a.avg)
+        .slice(0, 10);
+    }
+
+    if (ranked.length === 0) {
+      container.innerHTML = '<p class="section-desc">Sin registros válidos para este indicador.</p>';
+      return;
+    }
+
+    const maxVal = Math.max(...ranked.map((r) => Math.abs(r.avg)), 1e-9);
+    container.innerHTML = ranked
+      .map((item, idx) => {
+        const pct = Math.max(6, Math.round((Math.abs(item.avg) / maxVal) * 100));
+        return `
+          <div class="bar-item">
+            <div class="bar-header">
+              <div class="bar-label-wrap">
+                <span class="bar-label">${idx + 1}. ${escapeHtml(item.name)}</span>
+                <span class="dir-pill pos" style="background:var(--info-soft);color:#7dd3fc;">${item.count} obs.</span>
+              </div>
+              <span class="bar-value">${NUMBER_FMT.format(item.avg)}</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill rank" style="width:${pct}%"></div>
+            </div>
+          </div>`;
+      })
+      .join("");
+  }
+
+  select.addEventListener("change", paintRanking);
+  paintRanking();
+}
+
+function renderLimitationsAndSources(limitations, sources) {
+  const ul = document.getElementById("limitations-list");
+  if (ul) {
+    ul.innerHTML = (limitations || [])
+      .map((item) => `<li>${escapeHtml(item)}</li>`)
+      .join("");
+  }
+  const tbody = document.querySelector("#sources-table tbody");
+  if (tbody) {
+    tbody.innerHTML = (sources || [])
+      .map(
+        (src) => `
+        <tr>
+          <td><a href="${escapeHtml(src.source_url)}" target="_blank" rel="noopener">${escapeHtml(src.source_name)}</a></td>
+          <td class="num">${INT_FMT.format(Number(src.row_count || 0))}</td>
+          <td>${escapeHtml(src.license || "Datos Abiertos")}</td>
+          <td class="mono">${escapeHtml(String(src.sha256 || "").slice(0, 16))}</td>
+        </tr>`
+      )
+      .join("");
+    labelCells("#sources-table");
+  }
+}
+
+function downloadCsv(rows, columns, labelMap) {
+  const header = columns.map((c) => `"${humanizeColumn(c, labelMap).replaceAll('"', '""')}"`).join(",");
+  const lines = rows.map((row) =>
+    columns
+      .map((c) => {
+        const v = row[c];
+        if (v === null || v === undefined) return "";
+        return `"${String(v).replaceAll('"', '""')}"`;
+      })
+      .join(",")
+  );
+  const blob = new Blob([[header, ...lines].join("\n")], { type: "text/csv;charset=utf-8;" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "cortes-luz-sistemas-frontales_filtrado.csv";
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+function setupRecordsExplorer(records, columns, categoryColumn, labelMap, allCategories) {
+  const thead = document.querySelector("#records-table thead");
+  const tbody = document.querySelector("#records-table tbody");
+  const searchInput = document.getElementById("search-input");
+  const categorySelect = document.getElementById("category-filter");
+  const countEl = document.getElementById("records-count");
+  const downloadBtn = document.getElementById("download-csv-btn");
+
+  if (!thead || !tbody) return;
+  const visibleCols = (columns || []).slice(0, 8);
+  const numericColSet = new Set(
+    visibleCols.filter((c) => records.some((r) => typeof r[c] === "number"))
+  );
+
+  thead.innerHTML = `<tr>${visibleCols
+    .map((c) => {
+      const cls = numericColSet.has(c) ? ' class="num"' : "";
+      return `<th${cls} title="Columna técnica: ${escapeHtml(c)}">${escapeHtml(humanizeColumn(c, labelMap))}</th>`;
+    })
+    .join("")}</tr>`;
+
+  if (categorySelect && categoryColumn) {
+    const uniqueCats =
+      Array.isArray(allCategories) && allCategories.length > 0
+        ? [...allCategories].sort((a, b) => String(a).localeCompare(String(b), "es"))
+        : [...new Set(records.map((r) => String(r[categoryColumn] ?? "")).filter(Boolean))].sort(
+            (a, b) => a.localeCompare(b, "es")
+          );
+    categorySelect.innerHTML =
+      `<option value="">Todas (${uniqueCats.length} categorías)</option>` +
+      uniqueCats
+        .map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`)
+        .join("");
+  }
+
+  let currentFiltered = records;
+
+  function paint() {
+    const q = (searchInput?.value || "").trim().toLowerCase();
+    const cat = categorySelect?.value || "";
+    currentFiltered = records.filter((row) => {
+      if (cat && categoryColumn && String(row[categoryColumn] ?? "") !== cat) {
+        return false;
+      }
+      if (!q) return true;
+      return visibleCols.some((c) => String(row[c] ?? "").toLowerCase().includes(q));
+    });
+
+    if (countEl) {
+      const shown = Math.min(currentFiltered.length, 60);
+      countEl.textContent = `Mostrando ${shown} de ${INT_FMT.format(currentFiltered.length)} registros filtrados`;
+    }
+    const kpiRowsEl = document.getElementById("kpi-rows");
+    const kpiRowsSubEl = document.getElementById("kpi-rows-sub");
+    if (kpiRowsEl && (q || cat)) {
+      kpiRowsEl.textContent = INT_FMT.format(currentFiltered.length);
+      if (kpiRowsSubEl) kpiRowsSubEl.textContent = `Filtrado de ${INT_FMT.format(records.length)} obs.`;
+    } else if (kpiRowsEl) {
+      kpiRowsEl.textContent = INT_FMT.format(records.length);
+    }
+
+    if (currentFiltered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="${visibleCols.length}" class="muted-cell">Sin coincidencias para los filtros seleccionados.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = currentFiltered
+      .slice(0, 60)
+      .map(
+        (row) =>
+          `<tr>${visibleCols
+            .map((c) => {
+              const cls = numericColSet.has(c) ? ' class="num"' : "";
+              return `<td${cls}>${formatCellValue(c, row[c])}</td>`;
+            })
+            .join("")}</tr>`
+      )
+      .join("");
+    labelCells("#records-table");
+  }
+
+  searchInput?.addEventListener("input", paint);
+  categorySelect?.addEventListener("change", paint);
+  downloadBtn?.addEventListener("click", () => downloadCsv(currentFiltered, visibleCols, labelMap));
+  paint();
+}
+
+async function bootstrap() {
+  const response = await fetch(BUNDLE_URL);
+  if (!response.ok) {
+    throw new Error(`Failed to load ${BUNDLE_URL}: HTTP ${response.status}`);
+  }
+  const bundle = await response.json();
+  let appSpec = {};
+  try {
+    const specResp = await fetch("./data/app_spec.json");
+    if (specResp.ok) appSpec = await specResp.json();
+  } catch {
+    appSpec = {};
+  }
+  const labelMap = bundle.column_labels || {};
+  renderComparisons(bundle.comparisons || []);
+  renderFeatures(bundle.top_features || [], labelMap);
+  renderPolymorphicInsight(bundle, labelMap, appSpec);
+  setupRankingChart(
+    bundle.records || [],
+    bundle.columns || [],
+    bundle.category_column || "",
+    labelMap,
+    bundle.precomputed_rankings || {},
+    appSpec.default_metric || ""
+  );
+  renderLimitationsAndSources(bundle.limitations || [], bundle.sources || []);
+  setupRecordsExplorer(
+    bundle.records || [],
+    bundle.columns || [],
+    bundle.category_column || "",
+    labelMap,
+    bundle.categories || []
+  );
+}
+
+bootstrap().catch((err) => {
+  console.error("App bootstrap failed:", err);
+});

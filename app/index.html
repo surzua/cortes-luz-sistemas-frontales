@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benchmark Internacional de Cortes Eléctricos en Empresas (OWID / Banco Mundial)</title>
+  <meta name="description" content="Comparación entre 155 países de la frecuencia mensual de interrupciones eléctricas en empresas y la brecha estructural de acceso eléctrico (2006–2023)." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b1120'/><rect x='6' y='18' width='5' height='8' rx='1.5' fill='%2338bdf8'/><rect x='13.5' y='12' width='5' height='14' rx='1.5' fill='%2310b981'/><rect x='21' y='6' width='5' height='20' rx='1.5' fill='%2334d399'/></svg>" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111c33;
+      --surface-alt: #0f172a;
+      --surface-hover: #172542;
+      --border: #24324d;
+      --border-strong: #33476b;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --neg: #f43f5e;
+      --neg-soft: rgba(244, 63, 94, 0.14);
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.12);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    section[id], header[id] { scroll-margin-top: 4.5rem; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(16, 185, 129, 0.10), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.86);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.65);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.84rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.45rem;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-links a:hover {
+      background: var(--surface);
+      color: var(--text);
+    }
+    .nav-links a.cta-repo {
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: var(--accent-soft);
+      font-weight: 500;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    header.hero {
+      padding-bottom: 1.75rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      background: var(--accent-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .badge.info {
+      background: var(--info-soft);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+    h1 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.55rem, 3.2vw, 2.3rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      max-width: 900px;
+    }
+    .subtitle {
+      color: var(--text-secondary);
+      margin: 0 0 1.2rem;
+      font-size: 1.02rem;
+      max-width: 820px;
+    }
+    .question-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.2rem;
+      border-radius: 0.65rem;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+    }
+    .question-box strong { color: var(--text); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1.35rem 1.4rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.45);
+    }
+    .kpi-card {
+      margin-bottom: 0;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kpi-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-top: 0.35rem;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: #6ee7b7;
+      margin-top: 0.25rem;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      letter-spacing: -0.015em;
+    }
+    .section-desc {
+      margin: 0.3rem 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .swatch.pos { background: var(--accent); }
+    .swatch.neg { background: var(--neg); }
+
+    /* Zero-overlap stacked bar rows */
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+    .bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      padding: 0.75rem 0.9rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+    }
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .bar-label-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .bar-label {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    .dir-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .dir-pill.pos {
+      background: var(--accent-soft);
+      color: #6ee7b7;
+    }
+    .dir-pill.neg {
+      background: var(--neg-soft);
+      color: #fda4af;
+    }
+    .bar-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .bar-track {
+      width: 100%;
+      background: rgba(148, 163, 184, 0.12);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .bar-fill.pos {
+      background: linear-gradient(90deg, #059669, #34d399);
+    }
+    .bar-fill.neg {
+      background: linear-gradient(90deg, #e11d48, #fb7185);
+    }
+    .bar-fill.rank {
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .controls input,
+    .controls select {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 0.5rem;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.9rem;
+      min-width: 195px;
+      flex: 1 1 200px;
+      max-width: 320px;
+    }
+    .controls input:focus,
+    .controls select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .btn {
+      background: var(--accent-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 0.5rem;
+      padding: 0.55rem 0.95rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .btn:hover {
+      background: rgba(16, 185, 129, 0.24);
+    }
+    .meta-count {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-left: auto;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 0.65rem;
+      background: var(--surface-alt);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-hover); }
+    th {
+      color: var(--text-secondary);
+      font-weight: 600;
+      background: rgba(30, 41, 59, 0.65);
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+    .num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .muted-cell { color: var(--muted); }
+    .role-badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .role-badge.baseline {
+      background: rgba(148, 163, 184, 0.18);
+      color: var(--text-secondary);
+    }
+    .role-badge.candidate {
+      background: var(--accent-soft);
+      color: #6ee7b7;
+    }
+    .limits-list {
+      margin: 0 0 1.25rem;
+      padding-left: 1.25rem;
+      color: var(--text-secondary);
+    }
+    .limits-list li { margin-bottom: 0.45rem; }
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    footer {
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      margin-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    a { color: var(--info); }
+
+    @media (max-width: 640px) {
+      /* Stacked cards: no metric column is ever clipped off-screen on mobile */
+      .table-wrap { border: none; background: transparent; overflow-x: visible; }
+      table, thead, tbody, tr, th, td { display: block; width: 100%; }
+      thead { position: absolute; left: -9999px; }
+      tbody tr {
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        margin-bottom: 0.75rem;
+        padding: 0.4rem 0.2rem;
+      }
+      td {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        border-bottom: 1px solid var(--border);
+        text-align: right;
+      }
+      td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 0.76rem;
+        text-align: left;
+        flex: 0 0 42%;
+      }
+      .container { padding: 1.25rem 0.9rem 3rem; }
+      .card { padding: 1.05rem; }
+      .controls input, .controls select { max-width: none; }
+      .meta-count { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Navegación principal">
+    <div class="topbar-inner">
+      <a href="#resumen" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>cortes-luz-sistemas-frontales</span>
+      </a>
+      <div class="nav-links">
+        <a href="#resumen">Resumen</a>
+        <a href="#modelo">Modelo</a>
+        <a href="#factores">Factores</a>
+        <a href="#ranking">Ranking</a>
+        <a href="#explorador">Datos</a>
+        <a href="#fuentes">Fuentes</a>
+        <a href="https://github.com/surzua/cortes-luz-sistemas-frontales" target="_blank" rel="noopener" class="cta-repo">Ver Código en GitHub</a>
+        
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero" id="resumen">
+      <div class="badge-row">
+        <span class="badge">Auditoría Anti-Leakage: Aprobada</span>
+        <span class="badge info">Datos Abiertos Verificados (SHA-256)</span>
+        <span class="badge info">Enfoque: Validación cruzada agrupada por país (GroupKFold, k = 5)</span>
+      </div>
+      <h1 id="app-title">Benchmark Internacional de Cortes Eléctricos en Empresas (OWID / Banco Mundial)</h1>
+      <p class="subtitle" id="app-subtitle">Comparación entre 155 países de la frecuencia mensual de interrupciones eléctricas en empresas y la brecha estructural de acceso eléctrico (2006–2023).</p>
+      <div class="question-box">
+        <strong>Pregunta analítica:</strong> <span id="exec-question">¿Cuánto explica la brecha de acceso eléctrico de un país la frecuencia mensual de cortes de luz reportados por sus empresas, y dónde se ubica Chile en las encuestas disponibles del Banco Mundial?</span>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpi-grid" aria-label="Indicadores clave">
+      <div class="card kpi-card">
+        <div class="kpi-label">Observaciones Verificadas</div>
+        <div class="kpi-value" id="kpi-rows">321</div>
+        <div class="kpi-sub" id="kpi-rows-sub">2006–2023 (155 países, 321 encuestas empresariales)</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">Baseline Honesto (MAE)</div>
+        <div class="kpi-value" id="kpi-baseline">5,0860</div>
+        <div class="kpi-sub">Referencia sin complejidad adicional</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">Mejor Enfoque (MAE)</div>
+        <div class="kpi-value" id="kpi-best">4,4682</div>
+        <div class="kpi-sub" id="kpi-best-name">HistGradientBoosting-MAE (GroupKFold)</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">Fuentes con Hash SHA-256</div>
+        <div class="kpi-value" id="kpi-sources">3</div>
+        <div class="kpi-sub">Cero datos sintéticos</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Hallazgo Principal e Impacto</h2>
+          <p class="section-desc">Resumen basado exclusivamente en métricas verificadas y auditadas.</p>
+        </div>
+      </div>
+      <p id="headline-finding">En 321 encuestas empresariales de 155 países (2006–2023), la población sin electricidad presenta una asociación monótona fuerte con los cortes eléctricos mensuales en empresas (Spearman ρ = 0,61, p < 0,001). Bajo validación cruzada agrupada por país (GroupKFold, k = 5), HistGradientBoosting-MAE reduce el MAE fuera de muestra de 5,0860 (Mediana Global) a 4,4682 cortes/mes (-12,15 %, R² = +0,0853).</p>
+      <p id="citizen-impact" style="color: var(--text-secondary); margin-bottom: 0;">Este benchmark internacional entrega una línea base empírica y reproducible sobre confiabilidad eléctrica empresarial reportada al Banco Mundial. En las únicas dos encuestas registradas para Chile (2006: 0,6 cortes/mes; 2010: 0,7 cortes/mes), la frecuencia empresarial es muy inferior a la mediana global (1,60 cortes/mes). Alcance honesto: estos datos no miden cortes residenciales por sistemas frontales ni desempeño por comuna o distribuidora eléctrica en Chile.</p>
+    </section>
+
+    <section class="card" id="modelo">
+      <div class="section-head">
+        <div>
+          <h2>Comparación Honesta: Baseline vs. Modelos Evaluados</h2>
+          <p class="section-desc" id="baseline-summary">Bajo GroupKFold(5) agrupado por país (sin países repetidos entre entrenamiento y validación), HistGradientBoosting-MAE reduce el error absoluto medio (MAE) en 12,15 % frente al baseline de Mediana Global (4,4682 vs. 5,0860 cortes/mes; prueba pareada de Wilcoxon p < 0,001).</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="comparisons-table">
+          <thead>
+            <tr>
+              <th>Modelo / Enfoque</th>
+              <th>Rol</th>
+              <th>Métrica Primaria</th>
+              <th class="num">Valor</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="factores">
+      <div class="section-head">
+        <div>
+          <h2>Principales Variables y Factores Explicativos</h2>
+          <p class="section-desc">Incremento promedio del MAE fuera de muestra (GroupKFold, k = 5) al permutar cada predictor sobre países no vistos (pasa el cursor para ver el identificador técnico).</p>
+        </div>
+        <div class="legend" aria-label="Leyenda de importancia por permutación">
+          <span class="legend-item"><span class="swatch pos"></span>Importancia por permutación (Δ MAE fuera de muestra)</span>
+        </div>
+      </div>
+      <div id="features-chart" class="bar-list"></div>
+    </section>
+
+    <section class="card" id="vista-especifica" style="display:none;">
+      <div class="section-head">
+        <div>
+          <h2 id="polymorphic-title">Diagnóstico Específico de la Familia Analítica</h2>
+          <p class="section-desc" id="polymorphic-desc"></p>
+        </div>
+      </div>
+      <div id="polymorphic-chart"></div>
+    </section>
+
+    <section class="card" id="ranking">
+      <div class="section-head">
+        <div>
+          <h2>Ranking Comparativo Interactivo</h2>
+          <p class="section-desc">Top 10 entidades/categorías según el indicador seleccionado en los datos abiertos procesados.</p>
+        </div>
+        <select id="ranking-metric-select" aria-label="Indicador para ranking" style="background: var(--surface-alt); color: var(--text); border: 1px solid var(--border-strong); border-radius: 0.5rem; padding: 0.45rem 0.75rem; font-size: 0.88rem;"></select>
+      </div>
+      <div id="ranking-chart" class="bar-list"></div>
+    </section>
+
+    <section class="card" id="explorador">
+      <div class="section-head">
+        <div>
+          <h2>Explorador Interactivo de Datos Abiertos</h2>
+          <p class="section-desc">Filtra por entidad o texto libre y descarga tu selección en formato CSV.</p>
+        </div>
+      </div>
+      <div class="controls">
+        <input type="search" id="search-input" aria-label="Buscar registros" placeholder="Buscar por país, entidad, código o valor..." />
+        <select id="category-filter" aria-label="Filtrar por categoría">
+          <option value="">Todas las categorías</option>
+        </select>
+        <button type="button" id="download-csv-btn" class="btn">Descargar CSV</button>
+        <span id="records-count" class="meta-count"></span>
+      </div>
+      <div class="table-wrap">
+        <table id="records-table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="fuentes">
+      <div class="section-head">
+        <div>
+          <h2>Limitaciones Honestamente Reportadas y Procedencia</h2>
+          <p class="section-desc">Trazabilidad completa de fuentes abiertas con verificación criptográfica SHA-256.</p>
+        </div>
+      </div>
+      <ul id="limitations-list" class="limits-list"></ul>
+      <div class="table-wrap">
+        <table id="sources-table">
+          <thead>
+            <tr>
+              <th>Fuente Oficial</th>
+              <th class="num">Filas</th>
+              <th>Licencia</th>
+              <th>SHA-256 (prefijo)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>Publicado con datos abiertos verificados (cero datos sintéticos) por Sebastian Urzua.</span>
+      <span>Código y metodología completa en <a href="https://github.com/surzua/cortes-luz-sistemas-frontales" target="_blank" rel="noopener">https://github.com/surzua/cortes-luz-sistemas-frontales</a></span>
+      
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

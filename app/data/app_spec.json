@@ -1,0 +1,12 @@
+{
+  "project_slug": "cortes-luz-sistemas-frontales",
+  "title": "Benchmark Internacional de Cortes Eléctricos en Empresas (OWID / Banco Mundial)",
+  "ds_task_family": "supervised_tabular",
+  "split_strategy": "grouped",
+  "target_column": "ic_elc_outg",
+  "category_column": "entity",
+  "primary_metric_name": "MAE",
+  "canonical_url": "https://cortes-luz-sistemas-frontales.vercel.app/",
+  "github_url": "https://github.com/surzua/cortes-luz-sistemas-frontales",
+  "reproducible_builder": "python -m src.app.build_bundle"
+}

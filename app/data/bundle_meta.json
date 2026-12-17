@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "project_slug": "cortes-luz-sistemas-frontales",
+    "title": "Benchmark Internacional de Cortes Eléctricos en Empresas (OWID / Banco Mundial)",
+    "tagline": "Comparación entre 155 países de la frecuencia mensual de interrupciones eléctricas en empresas y la brecha estructural de acceso eléctrico (2006–2023).",
+    "executive_question": "¿Cuánto explica la brecha de acceso eléctrico de un país la frecuencia mensual de cortes de luz reportados por sus empresas, y dónde se ubica Chile en las encuestas disponibles del Banco Mundial?",
+    "split_strategy": "grouped",
+    "ds_task_family": "supervised_tabular",
+    "primary_metric_name": "MAE",
+    "baseline_metric_value": 5.086,
+    "best_model_name": "HistGradientBoosting-MAE (GroupKFold)",
+    "best_model_metric_value": 4.4682,
+    "beats_baseline": true,
+    "row_count_clean": 321,
+    "temporal_coverage": "2006–2023 (155 países, 321 encuestas empresariales)",
+    "headline_finding": "En 321 encuestas empresariales de 155 países (2006–2023), la población sin electricidad presenta una asociación monótona fuerte con los cortes eléctricos mensuales en empresas (Spearman ρ = 0,61, p < 0,001). Bajo validación cruzada agrupada por país (GroupKFold, k = 5), HistGradientBoosting-MAE reduce el MAE fuera de muestra de 5,0860 (Mediana Global) a 4,4682 cortes/mes (-12,15 %, R² = +0,0853).",
+    "citizen_impact_translation": "Este benchmark internacional entrega una línea base empírica y reproducible sobre confiabilidad eléctrica empresarial reportada al Banco Mundial. En las únicas dos encuestas registradas para Chile (2006: 0,6 cortes/mes; 2010: 0,7 cortes/mes), la frecuencia empresarial es muy inferior a la mediana global (1,60 cortes/mes). Alcance honesto: estos datos no miden cortes residenciales por sistemas frontales ni desempeño por comuna o distribuidora eléctrica en Chile.",
+    "baseline_comparison_summary": "Bajo GroupKFold(5) agrupado por país (sin países repetidos entre entrenamiento y validación), HistGradientBoosting-MAE reduce el error absoluto medio (MAE) en 12,15 % frente al baseline de Mediana Global (4,4682 vs. 5,0860 cortes/mes; prueba pareada de Wilcoxon p < 0,001).",
+    "limitations": [
+      "Los datos provienen de World Bank Enterprise Surveys (vía Our World in Data, 2006–2023) a nivel país; NO contienen registros de sistemas frontales, comunas ni distribuidoras eléctricas de Chile.",
+      "Chile cuenta únicamente con 2 observaciones históricas en la fuente original (2006 y 2010), por lo que no permite evaluar disrupciones climáticas recientes sin integrar datos locales de la SEC.",
+      "Con 2 predictores estructurales (población sin electricidad y año), el modelo tiene poder explicativo moderado (R² = 0,0853) y sirve como benchmark comparativo, no como pronóstico operativo en tiempo real.",
+      "Las observaciones de agregados macro (World, grupos de ingreso y códigos OWID_*) y el archivo duplicado regional fueron excluidos explícitamente en src/data/clean.py para evitar doble conteo y colinealidad perfecta."
+    ],
+    "github_url": "https://github.com/surzua/cortes-luz-sistemas-frontales",
+    "live_url": "https://cortes-luz-sistemas-frontales.vercel.app/"
+  },
+  "column_labels": {
+    "entity": "País",
+    "code": "Código ISO-3",
+    "year": "Año",
+    "ic_elc_outg": "Cortes eléctricos en empresas (cortes/mes)",
+    "people_without_electricity": "Población sin electricidad (personas)"
+  },
+  "category_column": "entity"
+}

@@ -1,0 +1,322 @@
+entity,code,year,actual,baseline_pred,predicted
+Afghanistan,AFG,2008,15.0,1.6,3.3865
+Afghanistan,AFG,2014,11.5,1.6,5.0469
+Albania,ALB,2007,33.9,1.6,0.8749
+Albania,ALB,2013,4.2,1.6,2.139
+Albania,ALB,2019,1.5,1.6,0.5033
+Algeria,DZA,2007,3.2,1.6,1.6101
+Angola,AGO,2006,6.5,1.6,8.2406
+Angola,AGO,2010,4.7,1.6,7.7669
+Antigua and Barbuda,ATG,2010,2.8,1.6,2.4391
+Argentina,ARG,2006,0.5,1.6,1.5911
+Argentina,ARG,2010,1.9,1.6,1.6325
+Argentina,ARG,2017,0.8,1.6,0.5718
+Armenia,ARM,2009,0.9,1.5,1.0729
+Armenia,ARM,2013,0.4,1.5,1.1112
+Armenia,ARM,2020,2.5,1.5,0.2559
+Austria,AUT,2021,0.1,1.5,0.2559
+Azerbaijan,AZE,2009,0.9,1.6,2.0271
+Azerbaijan,AZE,2013,0.6,1.6,0.3826
+Azerbaijan,AZE,2019,2.1,1.6,0.3791
+Bahamas,BHS,2010,2.2,1.6,0.8189
+Bangladesh,BGD,2007,100.7,1.3,11.599
+Bangladesh,BGD,2013,64.5,1.3,9.2918
+Bangladesh,BGD,2022,26.2,1.3,0.4606
+Barbados,BRB,2010,1.1,1.3,0.8311
+Belarus,BLR,2008,0.3,1.6,1.5799
+Belarus,BLR,2013,0.2,1.6,1.2905
+Belarus,BLR,2018,0.2,1.6,0.7909
+Belgium,BEL,2020,0.2,1.6,0.3662
+Belize,BLZ,2010,2.5,1.6,0.7751
+Benin,BEN,2009,4.9,1.5,8.9905
+Benin,BEN,2016,28.0,1.5,8.628
+Bhutan,BTN,2009,0.8,1.6,1.892
+Bhutan,BTN,2015,0.4,1.6,0.5935
+Bolivia,BOL,2006,0.4,1.6,1.9192
+Bolivia,BOL,2010,1.2,1.6,1.8798
+Bolivia,BOL,2017,0.6,1.6,1.3701
+Bosnia and Herzegovina,BIH,2009,0.8,1.5,1.0979
+Bosnia and Herzegovina,BIH,2013,1.0,1.5,1.1112
+Bosnia and Herzegovina,BIH,2019,1.3,1.5,0.4622
+Botswana,BWA,2006,0.7,1.3,1.0986
+Botswana,BWA,2010,4.1,1.3,1.3243
+Brazil,BRA,2009,1.6,1.5,0.8948
+Bulgaria,BGR,2007,1.7,1.6,1.5108
+Bulgaria,BGR,2009,1.3,1.6,1.4718
+Bulgaria,BGR,2013,1.3,1.6,1.2962
+Bulgaria,BGR,2019,0.8,1.6,0.8061
+Burkina Faso,BFA,2006,7.5,1.6,3.5126
+Burkina Faso,BFA,2009,9.8,1.6,3.3696
+Burundi,BDI,2006,10.7,1.6,8.1463
+Burundi,BDI,2014,16.6,1.6,4.6974
+Cambodia,KHM,2013,6.0,1.5,9.5403
+Cambodia,KHM,2016,1.4,1.5,5.6664
+Cameroon,CMR,2006,11.6,1.6,6.1688
+Cameroon,CMR,2009,9.8,1.6,4.8528
+Cameroon,CMR,2016,7.6,1.6,3.4799
+Cape Verde,CPV,2006,11.4,1.6,1.8129
+Cape Verde,CPV,2009,3.2,1.6,1.5822
+Central African Republic,CAF,2011,29.0,1.3,4.8337
+Central African Republic,CAF,2023,28.3,1.3,4.4767
+Chad,TCD,2009,19.6,1.6,5.7743
+Chad,TCD,2018,4.5,1.6,3.6789
+Chile,CHL,2006,0.6,1.6,2.8525
+Chile,CHL,2010,0.7,1.6,2.9034
+China,CHN,2012,0.1,1.6,1.3136
+Colombia,COL,2006,0.4,1.3,1.2578
+Colombia,COL,2010,0.6,1.3,1.508
+Colombia,COL,2017,0.8,1.3,0.5723
+Congo,COG,2009,21.5,1.3,3.9718
+Costa Rica,CRI,2010,1.3,1.6,1.2025
+Cote d'Ivoire,CIV,2009,2.0,1.5,9.8013
+Cote d'Ivoire,CIV,2016,3.5,1.5,6.986
+Croatia,HRV,2007,0.5,1.6,2.2278
+Croatia,HRV,2013,0.9,1.6,0.3393
+Croatia,HRV,2019,0.2,1.6,0.5033
+Cyprus,CYP,2019,0.2,1.6,0.5598
+Czechia,CZE,2009,0.7,1.6,1.0262
+Czechia,CZE,2013,0.4,1.6,0.6562
+Czechia,CZE,2019,0.6,1.6,0.5598
+Democratic Republic of Congo,COD,2006,16.9,1.5,8.9509
+Democratic Republic of Congo,COD,2010,20.0,1.5,8.2333
+Democratic Republic of Congo,COD,2013,12.3,1.5,8.3741
+Denmark,DNK,2020,0.0,1.5,0.2559
+Djibouti,DJI,2013,1.6,1.6,1.2962
+Dominica,DMA,2010,2.8,1.3,2.0183
+Dominican Republic,DOM,2010,17.7,1.6,1.9817
+Dominican Republic,DOM,2016,7.4,1.6,1.3907
+East Timor,TLS,2009,10.2,1.6,1.4718
+East Timor,TLS,2015,0.8,1.6,1.2742
+East Timor,TLS,2021,1.4,1.6,0.2424
+Ecuador,ECU,2006,1.6,1.3,1.6877
+Ecuador,ECU,2010,1.0,1.3,1.8751
+Ecuador,ECU,2017,1.2,1.3,1.2614
+Egypt,EGY,2013,16.3,1.6,1.0691
+Egypt,EGY,2016,1.8,1.6,0.5054
+Egypt,EGY,2020,0.8,1.6,0.3662
+El Salvador,SLV,2006,1.6,1.3,1.6597
+El Salvador,SLV,2010,1.2,1.3,1.7583
+El Salvador,SLV,2016,1.2,1.3,1.7647
+El Salvador,SLV,2023,1.2,1.3,1.0824
+Eritrea,ERI,2009,0.5,1.6,1.214
+Estonia,EST,2009,0.7,1.6,1.0262
+Estonia,EST,2013,0.5,1.6,0.6562
+Estonia,EST,2019,0.1,1.6,0.5598
+Eswatini,SWZ,2006,1.8,1.3,1.6597
+Eswatini,SWZ,2016,3.7,1.3,1.1416
+Ethiopia,ETH,2006,1.7,1.5,8.9509
+Ethiopia,ETH,2011,5.6,1.5,8.3367
+Ethiopia,ETH,2015,8.2,1.5,7.1108
+Fiji,FJI,2009,1.4,1.6,2.8646
+Finland,FIN,2020,0.2,1.5,0.2559
+France,FRA,2021,0.1,1.6,0.2424
+Gabon,GAB,2009,4.6,1.3,2.2365
+Gambia,GMB,2006,21.0,1.6,1.2804
+Gambia,GMB,2018,21.1,1.6,0.9535
+Georgia,GEO,2008,1.3,1.6,0.6957
+Georgia,GEO,2013,1.1,1.6,0.3826
+Georgia,GEO,2019,2.2,1.6,0.3791
+Germany,DEU,2021,0.0,1.6,0.3662
+Ghana,GHA,2007,9.5,1.6,6.1074
+Ghana,GHA,2013,8.4,1.6,6.5879
+Greece,GRC,2018,0.9,1.6,0.5659
+Grenada,GRD,2010,0.7,1.5,1.6447
+Guatemala,GTM,2006,1.2,1.3,1.5762
+Guatemala,GTM,2010,2.2,1.3,1.7025
+Guatemala,GTM,2017,1.3,1.3,0.5496
+Guinea,GIN,2006,31.5,1.5,10.0024
+Guinea,GIN,2016,4.5,1.5,8.0915
+Guinea-Bissau,GNB,2006,5.2,1.6,1.1645
+Guyana,GUY,2010,8.5,1.3,1.8365
+Honduras,HND,2006,1.9,1.6,1.8704
+Honduras,HND,2010,2.3,1.6,1.5762
+Honduras,HND,2016,2.4,1.6,1.0151
+Hungary,HUN,2009,0.5,1.6,1.0262
+Hungary,HUN,2013,0.3,1.6,0.6562
+Hungary,HUN,2019,0.6,1.6,0.5598
+India,IND,2014,13.8,1.6,12.3074
+India,IND,2022,1.3,1.6,3.3158
+Indonesia,IDN,2009,0.9,1.3,11.0507
+Indonesia,IDN,2015,0.5,1.3,8.1657
+Iraq,IRQ,2011,40.9,1.6,1.1098
+Iraq,IRQ,2022,12.3,1.6,0.3662
+Ireland,IRL,2020,0.1,1.6,0.3662
+Israel,ISR,2013,0.1,1.6,0.6562
+Italy,ITA,2019,0.0,1.5,0.4622
+Jamaica,JAM,2010,2.5,1.6,1.9817
+Jordan,JOR,2006,0.9,1.5,1.1974
+Jordan,JOR,2013,0.2,1.5,1.1362
+Jordan,JOR,2019,0.2,1.5,0.844
+Kazakhstan,KAZ,2009,1.0,1.6,0.6945
+Kazakhstan,KAZ,2013,0.5,1.6,0.3826
+Kazakhstan,KAZ,2019,0.5,1.6,0.3791
+Kenya,KEN,2007,5.8,1.3,11.599
+Kenya,KEN,2013,6.3,1.3,9.2918
+Kenya,KEN,2018,3.8,1.3,6.0398
+Kyrgyzstan,KGZ,2009,2.6,1.6,0.7588
+Kyrgyzstan,KGZ,2013,0.9,1.6,1.2222
+Kyrgyzstan,KGZ,2019,0.9,1.6,1.843
+Laos,LAO,2009,0.0,1.6,1.214
+Laos,LAO,2012,2.3,1.6,1.0462
+Laos,LAO,2016,0.9,1.6,1.0151
+Laos,LAO,2018,0.2,1.6,0.8643
+Latvia,LVA,2009,0.3,1.6,1.0262
+Latvia,LVA,2013,0.3,1.6,0.6562
+Latvia,LVA,2019,0.2,1.6,0.5598
+Lebanon,LBN,2013,50.5,1.6,0.4306
+Lebanon,LBN,2019,0.6,1.6,0.5598
+Lesotho,LSO,2009,4.1,1.5,0.6742
+Lesotho,LSO,2016,2.2,1.5,1.1973
+Liberia,LBR,2009,1.7,1.6,7.0564
+Liberia,LBR,2017,4.5,1.6,5.542
+Lithuania,LTU,2009,0.3,1.5,1.0575
+Lithuania,LTU,2013,0.3,1.5,0.4921
+Lithuania,LTU,2019,0.3,1.5,0.4622
+Luxembourg,LUX,2020,0.1,1.3,0.1204
+Madagascar,MDG,2009,11.5,1.6,6.753
+Madagascar,MDG,2013,6.7,1.6,6.5614
+Madagascar,MDG,2022,6.3,1.6,5.6014
+Malawi,MWI,2009,0.8,1.3,10.9337
+Malawi,MWI,2014,6.7,1.3,8.1554
+Malaysia,MYS,2015,0.1,1.6,0.5802
+Malaysia,MYS,2019,0.4,1.6,0.5033
+Mali,MLI,2007,3.0,1.3,11.0152
+Mali,MLI,2010,2.7,1.3,10.4209
+Mali,MLI,2016,4.2,1.3,8.1481
+Malta,MLT,2019,0.2,1.6,0.5033
+Mauritania,MRT,2006,3.3,1.6,1.7397
+Mauritania,MRT,2014,5.3,1.6,2.6597
+Mauritius,MUS,2009,1.2,1.6,1.0658
+Mexico,MEX,2006,0.8,1.5,1.9213
+Mexico,MEX,2010,1.6,1.5,1.6631
+Micronesia (country),FSM,2009,4.8,1.5,1.0642
+Moldova,MDA,2009,0.5,1.6,0.7747
+Moldova,MDA,2013,0.5,1.6,0.9358
+Moldova,MDA,2019,0.6,1.6,0.5033
+Mongolia,MNG,2009,1.4,1.6,1.5941
+Mongolia,MNG,2013,0.9,1.6,1.2871
+Mongolia,MNG,2019,0.5,1.6,0.2342
+Montenegro,MNE,2009,3.8,1.5,1.8594
+Montenegro,MNE,2013,3.4,1.5,1.6366
+Montenegro,MNE,2019,0.6,1.5,0.4622
+Morocco,MAR,2007,0.7,1.6,7.8171
+Morocco,MAR,2013,0.6,1.6,1.4787
+Morocco,MAR,2019,0.3,1.6,1.5932
+Mozambique,MOZ,2007,1.6,1.6,8.0817
+Mozambique,MOZ,2018,1.6,1.6,5.6703
+Myanmar,MMR,2014,12.5,1.3,8.7898
+Myanmar,MMR,2016,11.0,1.3,8.7319
+Namibia,NAM,2006,0.4,1.6,1.2804
+Namibia,NAM,2014,0.6,1.6,1.5345
+Nepal,NPL,2009,51.3,1.6,5.4682
+Nepal,NPL,2013,8.7,1.6,6.2467
+Netherlands,NLD,2020,0.1,1.6,0.2424
+Nicaragua,NIC,2006,9.3,1.3,1.2061
+Nicaragua,NIC,2010,4.9,1.3,1.0831
+Nicaragua,NIC,2016,1.6,1.3,0.9134
+Niger,NER,2006,20.7,1.6,3.5126
+Niger,NER,2009,18.5,1.6,3.3696
+Niger,NER,2017,22.0,1.6,4.4389
+Nigeria,NGA,2007,25.2,1.5,8.8678
+Nigeria,NGA,2014,32.8,1.5,8.3759
+North Macedonia,MKD,2009,0.8,1.6,1.0658
+North Macedonia,MKD,2013,1.6,1.6,1.9891
+North Macedonia,MKD,2019,1.1,1.6,0.5598
+Pakistan,PAK,2007,31.7,1.5,8.8678
+Pakistan,PAK,2013,75.2,1.5,8.3741
+Pakistan,PAK,2022,22.0,1.5,3.4351
+Palestine,PSE,2006,2.3,1.6,1.9821
+Palestine,PSE,2013,8.9,1.6,1.8705
+Palestine,PSE,2019,16.2,1.6,0.3791
+Panama,PAN,2006,3.1,1.6,1.4101
+Panama,PAN,2010,0.6,1.6,1.6254
+Papua New Guinea,PNG,2015,41.9,1.3,8.3213
+Paraguay,PRY,2006,1.8,1.3,2.3181
+Paraguay,PRY,2010,2.7,1.3,2.294
+Paraguay,PRY,2017,1.7,1.3,0.4492
+Peru,PER,2006,0.2,1.6,6.3827
+Peru,PER,2010,0.6,1.6,4.6313
+Peru,PER,2017,0.5,1.6,1.6386
+Philippines,PHL,2009,0.5,1.3,10.9337
+Philippines,PHL,2015,0.1,1.3,8.1481
+Poland,POL,2009,0.5,1.6,1.0262
+Poland,POL,2013,0.2,1.6,0.6562
+Poland,POL,2019,0.2,1.6,0.5598
+Portugal,PRT,2019,0.3,1.6,0.5033
+Romania,ROU,2009,1.6,1.5,1.3962
+Romania,ROU,2013,1.3,1.5,1.2074
+Romania,ROU,2019,1.2,1.5,0.4622
+Russia,RUS,2009,0.4,1.6,2.2327
+Russia,RUS,2012,0.3,1.6,0.5978
+Russia,RUS,2019,0.2,1.6,1.5141
+Rwanda,RWA,2006,9.9,1.3,9.8639
+Rwanda,RWA,2011,4.0,1.3,8.4131
+Rwanda,RWA,2019,2.4,1.3,7.9906
+Saint Kitts and Nevis,KNA,2010,4.2,1.6,2.4391
+Saint Lucia,LCA,2010,3.0,1.5,1.6447
+Saint Vincent and the Grenadines,VCT,2010,1.7,1.6,2.1446
+Samoa,WSM,2009,4.6,1.3,2.0925
+Saudi Arabia,SAU,2022,0.0,1.6,0.3662
+Senegal,SEN,2007,11.5,1.6,6.3611
+Senegal,SEN,2014,6.0,1.6,6.4712
+Serbia,SRB,2009,0.6,1.6,0.7588
+Serbia,SRB,2013,0.6,1.6,2.0788
+Serbia,SRB,2019,0.7,1.6,0.7418
+Sierra Leone,SLE,2009,13.7,1.6,5.2947
+Sierra Leone,SLE,2017,9.1,1.6,5.4847
+Sierra Leone,SLE,2023,4.0,1.6,5.6202
+Slovakia,SVK,2009,0.3,1.5,0.8067
+Slovakia,SVK,2013,0.5,1.5,0.4921
+Slovakia,SVK,2019,0.5,1.5,0.4622
+Slovenia,SVN,2009,1.0,1.6,0.6945
+Slovenia,SVN,2013,0.2,1.6,0.3826
+Slovenia,SVN,2019,0.3,1.6,0.3791
+Solomon Islands,SLB,2015,4.9,1.6,1.1796
+South Africa,ZAF,2007,0.9,1.6,8.0267
+South Africa,ZAF,2020,7.7,1.6,5.972
+South Sudan,SSD,2014,1.5,1.5,8.1343
+Spain,ESP,2021,0.3,1.6,0.2424
+Sri Lanka,LKA,2011,4.1,1.3,4.2062
+Sudan,SDN,2014,3.4,1.6,8.1042
+Suriname,SUR,2010,0.7,1.5,1.4479
+Suriname,SUR,2018,2.8,1.5,0.5575
+Sweden,SWE,2020,0.0,1.6,0.105
+Tajikistan,TJK,2008,3.6,1.3,1.7514
+Tajikistan,TJK,2013,6.3,1.3,0.8398
+Tajikistan,TJK,2019,1.3,1.3,0.4145
+Tanzania,TZA,2006,9.1,1.6,13.9464
+Tanzania,TZA,2013,8.9,1.6,12.3074
+Thailand,THA,2006,1.3,1.3,1.7061
+Thailand,THA,2016,0.2,1.3,0.7529
+Togo,TGO,2009,7.2,1.6,6.0088
+Togo,TGO,2016,5.5,1.6,4.8562
+Tonga,TON,2009,2.0,1.5,1.2611
+Trinidad and Tobago,TTO,2010,0.5,1.6,0.8189
+Tunisia,TUN,2013,0.3,1.6,0.4574
+Tunisia,TUN,2020,0.9,1.6,0.1811
+Turkey,TUR,2008,2.3,1.6,1.9369
+Turkey,TUR,2013,1.6,1.6,0.3393
+Turkey,TUR,2019,0.7,1.6,0.5033
+Uganda,UGA,2006,10.6,1.5,8.9509
+Uganda,UGA,2013,6.3,1.5,8.3741
+Ukraine,UKR,2008,0.6,1.6,2.8655
+Ukraine,UKR,2013,0.3,1.6,0.6562
+Ukraine,UKR,2019,0.5,1.6,0.5598
+Uruguay,URY,2006,0.1,1.5,1.4549
+Uruguay,URY,2010,0.1,1.5,1.4815
+Uruguay,URY,2017,0.8,1.5,1.0111
+Uzbekistan,UZB,2008,3.2,1.6,2.6617
+Uzbekistan,UZB,2013,6.8,1.6,0.9585
+Uzbekistan,UZB,2019,1.9,1.6,0.5598
+Vanuatu,VUT,2009,1.6,1.3,2.1659
+Venezuela,VEN,2006,0.6,1.6,1.8129
+Venezuela,VEN,2010,2.6,1.6,1.9817
+Vietnam,VNM,2009,1.0,1.3,3.9718
+Vietnam,VNM,2015,0.2,1.3,0.9361
+Yemen,YEM,2010,52.0,1.6,5.2315
+Yemen,YEM,2013,38.8,1.6,7.9715
+Zambia,ZMB,2007,2.5,1.5,9.7454
+Zambia,ZMB,2013,4.6,1.5,8.1325
+Zambia,ZMB,2019,13.3,1.5,6.4214
+Zimbabwe,ZWE,2011,6.7,1.3,8.2379
+Zimbabwe,ZWE,2016,4.5,1.3,7.3473

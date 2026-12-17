@@ -1,0 +1,98 @@
+{
+  "row_count_clean": 321,
+  "effective_target_rows": 321,
+  "column_count": 5,
+  "temporal_coverage": "2006-2023",
+  "missingness_summary": {
+    "entity": 0.0,
+    "code": 0.0,
+    "year": 0.0,
+    "ic_elc_outg": 0.0,
+    "people_without_electricity": 0.0
+  },
+  "outlier_notes": [
+    "ic_elc_outg: 37 observaciones fuera del rango IQR [-6.45, 12.35] (máximo observado: 100.70).",
+    "people_without_electricity: 35 observaciones fuera del rango IQR [-8468760.08, 14125324.85] (máximo observado: 195,529,330.00)."
+  ],
+  "preliminary_findings": [
+    "El panel limpio reúne 321 encuestas reales en 155 países (2006-2023), con 0% de nulos en la variable objetivo.",
+    "La distribución es fuertemente asimétrica a la derecha: mediana global de 1.60 cortes/mes frente a una media de 5.70 (máximo: 100.7 cortes/mes).",
+    "Chile registra únicamente 2006: 0.6, 2010: 0.7 cortes/mes (muy por debajo de la mediana global de 1.60).",
+    "Correlación de Spearman entre población sin acceso eléctrico e interrupciones en empresas: rho = 0.607."
+  ],
+  "columns": [
+    {
+      "name": "entity",
+      "dtype": "str",
+      "missing_pct": 0.0,
+      "n_unique": 155,
+      "sample_values": [
+        "Afghanistan",
+        "Afghanistan",
+        "Albania"
+      ],
+      "stats": null
+    },
+    {
+      "name": "code",
+      "dtype": "str",
+      "missing_pct": 0.0,
+      "n_unique": 155,
+      "sample_values": [
+        "AFG",
+        "AFG",
+        "ALB"
+      ],
+      "stats": null
+    },
+    {
+      "name": "year",
+      "dtype": "int64",
+      "missing_pct": 0.0,
+      "n_unique": 18,
+      "sample_values": [
+        2008,
+        2014,
+        2007
+      ],
+      "stats": {
+        "min": 2006,
+        "max": 2023
+      }
+    },
+    {
+      "name": "ic_elc_outg",
+      "dtype": "float64",
+      "missing_pct": 0.0,
+      "n_unique": 115,
+      "sample_values": [
+        15.0,
+        11.5,
+        33.9
+      ],
+      "stats": {
+        "min": 0.0,
+        "median": 1.6,
+        "mean": 5.6972,
+        "max": 100.7
+      }
+    },
+    {
+      "name": "people_without_electricity",
+      "dtype": "float64",
+      "missing_pct": 0.0,
+      "n_unique": 246,
+      "sample_values": [
+        15253990.0,
+        3443214.8,
+        17820.057
+      ],
+      "stats": {
+        "min": 0.0,
+        "median": 376917.38,
+        "mean": 6261924.9591,
+        "max": 195529330.0
+      }
+    }
+  ]
+}
